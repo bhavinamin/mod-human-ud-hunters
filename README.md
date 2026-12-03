@@ -33,6 +33,10 @@ data/sql/            module SQL and end-user install documentation
 docs/                data notes and design references
 ```
 
+## Design notes
+
+Read-only DB research and open questions: [docs/data-notes.md](docs/data-notes.md).
+
 ## License
 
 TBD — inherited from the AzerothCore project once the repository is published.
