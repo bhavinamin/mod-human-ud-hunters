@@ -1,0 +1,20 @@
+# Local build and runtime artifacts
+build/
+var/
+env/
+*.log
+
+# Local configuration (keep the distributed template)
+conf/*.conf
+!conf/*.conf.dist
+
+# IDE and OS noise
+.vs/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Python helpers
+__pycache__/
+*.pyc

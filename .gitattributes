@@ -1,0 +1,16 @@
+# Keep LF in the repository and in every working tree, independent of the
+# developer's core.autocrlf setting. The module lives inside the AzerothCore
+# checkout, which requires LF (.editorconfig and the server .gitattributes).
+* text=auto eol=lf
+
+# AzerothCore whitespace rules: C++ is strict, SQL has no trailing whitespace.
+*.cpp whitespace=trailing-space,space-before-tab,tab-in-indent,cr-at-eol
+*.h   whitespace=trailing-space,space-before-tab,tab-in-indent,cr-at-eol
+*.sql whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# Binary content must never be normalized.
+*.blp binary
+*.tga binary
+*.png binary
+*.jpg binary
+*.zip binary
