@@ -122,11 +122,11 @@ The race-specific last button is the racial. For reference the Human racial acti
 is `59752` (Every Man for Himself, from `(1,1)` button 82) and the Undead racial is
 `20577` (Cannibalize, from `(5,1)` button 74).
 
-**Anomaly (needs a decision):** Warrior rows for every race use buttons
-`72,73,82,84,96` (`SELECT race,class,MIN(button),MAX(button) ... GROUP BY race,class`),
-while every other class uses `0..11`. A new Hunter should follow the Hunter
-`0..3` pattern, but the mixed numbering is not explained by this data — do not
-invent a layout without `spec.md` guidance.
+**Anomaly (needs a decision):** Warrior rows share buttons `72` and `73`; the
+racial follows at `74` (`82` for Humans), `84` and `96` are extra Attack rows,
+and some races add `75`, while every other class uses `0..11`. A new Hunter
+should follow the Hunter `0..3` pattern, but the mixed numbering is not
+explained by this data — do not invent a layout without `spec.md` guidance.
 
 ### 1.5 Skill-mask gap (H-5)
 
