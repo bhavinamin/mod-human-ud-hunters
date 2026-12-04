@@ -65,7 +65,7 @@ class spell_hun_taming_rod_aura : public AuraScript
     {
         AfterEffectRemove += AuraEffectRemoveFn(
             spell_hun_taming_rod_aura::HandleAfterRemove,
-            EFFECT_1, SPELL_AURA_MOD_CHARM, AURA_EFFECT_HANDLE_REAL);
+            EFFECT_1, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
     }
 };
 }
