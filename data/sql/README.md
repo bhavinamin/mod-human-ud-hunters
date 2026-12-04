@@ -1,29 +1,91 @@
 # Module SQL
 
-No SQL has shipped yet. This file is the end-user install guide; it is updated with
-every SQL change.
+This directory contains the server-side install for `mod-human-ud-hunters`.
+Everything targets `acore_world`; the module does not change `acore_characters` or
+`acore_auth`.
 
-## Layout
+## Files
 
-```
-data/sql/world/base/        current world content, applied on a fresh install
-data/sql/world/updates/     one-way world updates, applied once
-data/sql/characters/base/   current character content
-data/sql/characters/updates/
-data/sql/auth/base/         current auth content
-data/sql/auth/updates/
-```
+Apply in filename order from `data/sql/world/base/`:
 
-Files are applied in filename order. `base/` files must be safe to re-run.
+| File | Contents |
+| --- | --- |
+| `01_playercreateinfo.sql` | Human/Undead Hunter creation rows, action bars, skills, starting items |
+| `02_dbc_overrides.sql` | `item_dbc` and `skillraceclassinfo_dbc` rows |
+| `03_items.sql` | The six Taming Rods, Etched Letter, Etched Scroll, and page text |
+| `04_creatures.sql` | Trainers, Diseased Black Bear, spawns, equipment, trainer links |
+| `05_quests.sql` | Etched Letter/Scroll, The Hunter's Path, Taming, Training, quest text, quest links, rod spell script |
+
+`data/sql/uninstall.sql` removes every row the module adds.
 
 ## Install
 
-TBD — populated with the first content SQL.
+1. **Apply after `mod-individual-progression`.** That module's
+   `player_starting_skillbars.sql` deletes and reinserts `playercreateinfo_action`
+   rows, so this module's action bars must be written afterwards.
+2. **Snapshot first.** At minimum:
+   `python .agents/tools/db_snapshot.py snapshot --db acore_world --tables playercreateinfo,playercreateinfo_action,playercreateinfo_skills,playercreateinfo_item,item_template,item_dbc,skillraceclassinfo_dbc,creature_template,creature,creature_template_model,creature_default_trainer,creature_equip_template,quest_template,quest_template_addon,quest_offer_reward,quest_request_items,quest_details,creature_queststarter,creature_questender,page_text,spell_script_names --name before-human-ud-hunters`
+3. Run the files in order:
+
+   Linux/macOS:
+
+   ```bash
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/01_playercreateinfo.sql
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/02_dbc_overrides.sql
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/03_items.sql
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/04_creatures.sql
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/05_quests.sql
+   ```
+
+   Windows admins can use HeidiSQL or the MySQL Command Line Client and run the
+   same files in the same order.
+4. Copy `client-patch/Patch-H.mpq` into the client's `Data` folder.
+5. Restart the worldserver and delete the client's `Cache/WDB` folder so the new
+   items, quests, and page text are queried fresh.
 
 ## Verify
 
-TBD — one query per feature, with the expected result.
+```sql
+SELECT race, class FROM acore_world.playercreateinfo WHERE (race, class) IN ((1,3),(5,3));
+-- expect 2 rows
+
+SELECT raceMask, classMask, skill FROM acore_world.playercreateinfo_skills
+WHERE classMask = 4 AND skill IN (45, 46, 173, 226);
+-- expect Bows, Daggers, Guns, Crossbows rows for races 1/16
+
+SELECT entry, name FROM acore_world.item_template WHERE entry BETWEEN 900000 AND 900011;
+-- expect 6 Taming Rods, Etched Letter, Etched Scroll
+
+SELECT entry, name FROM acore_world.creature_template WHERE entry BETWEEN 900000 AND 900008;
+-- expect Fealora, Robert, Sida, Albert, Ariel, William, Diseased Black Bear,
+-- tameable Decrepit Darkhound, tameable Cursed Darkhound
+
+SELECT ID, LogTitle FROM acore_world.quest_template WHERE ID BETWEEN 900000 AND 900011;
+-- expect 12 quests
+
+SELECT ID, SkillID, RaceMask, ClassMask FROM acore_world.skillraceclassinfo_dbc
+WHERE ID BETWEEN 900000 AND 900002;
+-- expect Bows (45), Daggers (173), Guns (46)
+
+SELECT ID, ClassID, DisplayInfoID FROM acore_world.item_dbc
+WHERE ID BETWEEN 900000 AND 900011;
+-- expect 8 rows
+
+SELECT spell_id, ScriptName FROM acore_world.spell_script_names
+WHERE ScriptName = 'spell_hun_taming_rod_quest';
+-- expect spell 19688
+```
+
+Then log in with a new Human or Undead Hunter, confirm the character is created,
+the starting weapon/ammo/quiver/armor are present, and the level-2 letter arrives
+in the bags.
 
 ## Rollback
 
-TBD — inverse SQL or "restore the table snapshot".
+```bash
+mysql -h 127.0.0.1 -u root -p acore_world < data/sql/uninstall.sql
+```
+
+Then remove `Patch-H.mpq` from the client's `Data` folder, restart the worldserver,
+and clear `Cache/WDB`. Existing Human/Undead Hunter characters are not deleted or
+converted by the module; only new-character creation is removed.

@@ -1,18 +1,32 @@
 # mod-human-ud-hunters
 
-An AzerothCore WotLK 3.3.5a module. The gameplay behavior is defined by `spec.md`
-in the server checkout; this repository currently contains a buildable skeleton so
-the loader, build, and database-test pipeline can be verified before feature work.
+An AzerothCore WotLK 3.3.5a module that makes Human and Undead Hunters playable
+and gives them their own Hunter onboarding chain.
 
 ## Status
 
-Skeleton — no gameplay changes yet.
+Implemented. Requires the client-side `client-patch/Patch-H.mpq` and the SQL in
+`data/sql/world/base/`.
+
+## Features
+
+- Human `(1,3)` and Undead `(5,3)` Hunter character creation with the normal
+  starting positions, action bars, armor, weapon, ammo, and quiver/pouch.
+- Human Gun and Undead Crossbow skill, plus Bow and Daggers for both.
+- Etched Letter (Human) and Etched Scroll (Undead) readable class letters.
+- Fealora Featherwind, Robert Rarrford, Sida Woolfred, Albert Camus, Ariel
+  Gamblor, and William Zagort; Dark Ranger Clea is repurposed as a trainer.
+- The Hunter's Path breadcrumb, a three-part Taming the Beast chain per race, and
+  Training the Beast at Karrina Mekenda / William Zagort.
+- Six new Taming Rods, one per tame, driven by a module `SpellScript`.
 
 ## Requirements
 
 - AzerothCore WotLK 3.3.5a (this checkout).
 - Build with modules enabled: `-DMODULES=static` (AzerothCore's default).
-- MySQL 8.x for SQL updates.
+- MySQL 8.x.
+- The client-side `Patch-H.mpq` for character creation, new items, and the
+  starting outfits.
 
 ## Build
 
@@ -22,20 +36,30 @@ links it into `worldserver`.
 
 ## Install
 
-No SQL is applied by this skeleton. When content lands, `data/sql/README.md` will
-list the target databases, file order, verification queries, and rollback steps.
+Follow [data/sql/README.md](data/sql/README.md). Summary:
+
+1. Apply the SQL files in `data/sql/world/base/` in filename order, after
+   `mod-individual-progression` if it is installed.
+2. Copy [client-patch/Patch-H.mpq](client-patch/Patch-H.mpq) into the client's
+   `Data` folder.
+3. Restart the worldserver and clear the client's `Cache/WDB`.
 
 ## Layout
 
 ```
-src/                 C++ scripts and the Addmod_human_ud_huntersScripts loader
+src/                 C++ spell script and the Addmod_human_ud_huntersScripts loader
 data/sql/            module SQL and end-user install documentation
+client-patch/        DBC patch build script and Patch-H.mpq
 docs/                data notes and design references
 ```
 
 ## Design notes
 
-Read-only DB research and open questions: [docs/data-notes.md](docs/data-notes.md).
+- [docs/data-notes.md](docs/data-notes.md) — live-DB research for the trainers,
+  quests, models, and ID ranges.
+- [data/sql/README.md](data/sql/README.md) — install, verify, and rollback.
+- [client-patch/README.md](client-patch/README.md) — what Patch-H.mpq contains and
+  how to rebuild it.
 
 ## License
 
