@@ -172,6 +172,8 @@ def main() -> int:
     for row in ((1, 3), (5, 3)):
         if row not in rows:
             char_base.append(bytearray(row))
+    # Keep the DBC in the same race/class order as the client's original file.
+    char_base.records.sort(key=lambda record: (record[0], record[1]))
     char_base.write(staging_dir / "CharBaseInfo.dbc")
 
     # Item.dbc: six rods and two readable letters.

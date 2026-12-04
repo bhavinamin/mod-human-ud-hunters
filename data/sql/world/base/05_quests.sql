@@ -17,14 +17,14 @@ INSERT INTO `quest_template`
      `QuestCompletionLog`, `RequiredItemId1`, `RequiredItemCount1`, `VerifiedBuild`)
 VALUES
     -- Etched Letter (Human)
-    (900000, 2, 2, 2, -261, 0, 0, 0, 3, 0, 0, 0, 900010, 0, 1,
+    (900000, 2, 1, 1, -261, 0, 0, 0, 3, 0, 0, 0, 900010, 0, 1,
      'Etched Letter',
      'A letter from Fealora Featherwind.',
      'I was asked to bring this to your attention as soon as you returned from the kobold camps, $N. It appears to be a letter sealed with the insignia of Fealora Featherwind, our local huntsman..erm...woman. I wouldn''t hesitate to read it before you go about any other business here in the Abbey.',
      'Speak with Fealora Featherwind outside Northshire Abbey.',
      0, 0, 0),
     -- Etched Scroll (Undead)
-    (900001, 2, 2, 2, -261, 0, 0, 0, 3, 0, 0, 0, 900011, 0, 16,
+    (900001, 2, 1, 1, -261, 0, 0, 0, 3, 0, 0, 0, 900011, 0, 16,
      'Etched Scroll',
      'A scroll from Albert Camus.',
      'Ah, while you were off dealing with the mindless Scourge, this scroll arrived for you. Albert Camus has spent a considerable amount of time with the Dark Lady''s rangers. Take some time to read it and seek him out.',
