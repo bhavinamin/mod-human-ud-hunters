@@ -18,6 +18,7 @@ DELETE FROM `creature` WHERE `guid` BETWEEN 9000000 AND 9000010;
 DELETE FROM `creature_template` WHERE `entry` BETWEEN 900000 AND 900008;
 
 UPDATE `creature_template` SET `npcflag` = 0 WHERE `entry` = 36224;
+UPDATE `creature_template` SET `npcflag` = 49 WHERE `entry` = 2879;
 
 DELETE FROM `item_template` WHERE `entry` BETWEEN 900000 AND 900011;
 DELETE FROM `page_text` WHERE `ID` IN (900000, 900001);
