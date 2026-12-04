@@ -14,7 +14,9 @@ Apply in filename order from `data/sql/world/base/`:
 | `02_dbc_overrides.sql` | `item_dbc` and `skillraceclassinfo_dbc` rows |
 | `03_items.sql` | The six Taming Rods, Etched Letter, Etched Scroll, and page text |
 | `04_creatures.sql` | Trainers, Diseased Black Bear, spawns, equipment, trainer links |
-| `05_quests.sql` | Etched Letter/Scroll, The Hunter's Path, Taming, Training, quest text, quest links, rod spell script |
+| `05_quests.sql` | Etched Letter/Scroll, The Hunter's Path, Taming, Training, quest text, quest links, rod spell scripts |
+| `06_guards.sql` | Stormwind/Undercity guard class-trainer gossip and POI entries |
+| `07_taming_spells.sql` | Server-side `spell_dbc` rows for the six custom taming spells |
 
 `data/sql/uninstall.sql` removes every row the module adds.
 
@@ -24,7 +26,7 @@ Apply in filename order from `data/sql/world/base/`:
    `player_starting_skillbars.sql` deletes and reinserts `playercreateinfo_action`
    rows, so this module's action bars must be written afterwards.
 2. **Snapshot first.** At minimum:
-   `python .agents/tools/db_snapshot.py snapshot --db acore_world --tables playercreateinfo,playercreateinfo_action,playercreateinfo_skills,playercreateinfo_item,item_template,item_dbc,skillraceclassinfo_dbc,creature_template,creature,creature_template_model,creature_default_trainer,creature_equip_template,quest_template,quest_template_addon,quest_offer_reward,quest_request_items,quest_details,creature_queststarter,creature_questender,page_text,spell_script_names --name before-human-ud-hunters`
+   `python .agents/tools/db_snapshot.py snapshot --db acore_world --tables playercreateinfo,playercreateinfo_action,playercreateinfo_skills,playercreateinfo_item,item_template,item_dbc,skillraceclassinfo_dbc,spell_dbc,creature_template,creature,creature_template_model,creature_default_trainer,creature_equip_template,quest_template,quest_template_addon,quest_offer_reward,quest_request_items,quest_details,creature_queststarter,creature_questender,page_text,spell_script_names,gossip_menu_option,points_of_interest --name before-human-ud-hunters`
 3. Run the files in order:
 
    Linux/macOS:
@@ -35,6 +37,8 @@ Apply in filename order from `data/sql/world/base/`:
    mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/03_items.sql
    mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/04_creatures.sql
    mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/05_quests.sql
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/06_guards.sql
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/07_taming_spells.sql
    ```
 
    Windows admins can use HeidiSQL or the MySQL Command Line Client and run the
@@ -50,8 +54,8 @@ SELECT race, class FROM acore_world.playercreateinfo WHERE (race, class) IN ((1,
 -- expect 2 rows
 
 SELECT raceMask, classMask, skill FROM acore_world.playercreateinfo_skills
-WHERE classMask = 4 AND skill IN (45, 46, 173, 226);
--- expect Bows, Daggers, Guns, Crossbows rows for races 1/16
+WHERE classMask = 4 AND skill IN (45, 46, 55, 173, 226);
+-- expect Bows, Guns, 2H Swords for Human; Bows, Daggers, Crossbows for Undead
 
 SELECT entry, name FROM acore_world.item_template WHERE entry BETWEEN 900000 AND 900011;
 -- expect 6 Taming Rods, Etched Letter, Etched Scroll
@@ -64,16 +68,24 @@ SELECT ID, LogTitle FROM acore_world.quest_template WHERE ID BETWEEN 900000 AND 
 -- expect 12 quests
 
 SELECT ID, SkillID, RaceMask, ClassMask FROM acore_world.skillraceclassinfo_dbc
-WHERE ID BETWEEN 900000 AND 900002;
--- expect Bows (45), Daggers (173), Guns (46)
+WHERE ID BETWEEN 900000 AND 900003;
+-- expect Bows (45), Daggers (173), Guns (46), 2H Swords (55)
 
 SELECT ID, ClassID, DisplayInfoID FROM acore_world.item_dbc
 WHERE ID BETWEEN 900000 AND 900011;
 -- expect 8 rows
 
 SELECT spell_id, ScriptName FROM acore_world.spell_script_names
-WHERE ScriptName = 'spell_hun_taming_rod_quest';
--- expect spell 19688
+WHERE ScriptName = 'spell_hun_taming_rod_aura';
+-- expect spells 900100-900105
+
+SELECT ID, Name_Lang_enUS FROM acore_world.spell_dbc
+WHERE ID BETWEEN 900100 AND 900105 OR ID BETWEEN 900200 AND 900205;
+-- expect six Taming Rod auras and six Taming the Beast final spells
+
+SELECT MenuID, OptionID, OptionText, ActionPoiID FROM acore_world.gossip_menu_option
+WHERE MenuID = 2848 AND OptionID = 1;
+-- expect the Undercity Hunter guard option
 ```
 
 Then log in with a new Human or Undead Hunter, confirm the character is created,

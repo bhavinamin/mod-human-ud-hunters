@@ -2,7 +2,8 @@
 
 This folder contains the client-side DBC patch for `mod-human-ud-hunters`. The
 server gets its DBC additions from the `item_dbc` and `skillraceclassinfo_dbc`
-tables in `data/sql/world/base/02_dbc_overrides.sql`; it does **not** need
+tables in `data/sql/world/base/02_dbc_overrides.sql` and the custom spell
+rows in `data/sql/world/base/07_taming_spells.sql`; it does **not** need
 replacement server DBC files.
 
 ## Contents
@@ -11,11 +12,13 @@ replacement server DBC files.
 | --- | --- |
 | `CharBaseInfo.dbc` | `(1,3)` Human Hunter, `(5,3)` Undead Hunter |
 | `Item.dbc` | Item IDs `900000-900005` (Taming Rods), `900010-900011` (letters) |
-| `SkillRaceClassInfo.dbc` | Bows (45) and Daggers (173) for races 1+5; Guns (46) for race 1 |
+| `SkillRaceClassInfo.dbc` | Bows (45) for races 1+5; Daggers (173) for race 5; Guns (46) and 2H Swords (55) for race 1 |
 | `CharStartOutfit.dbc` | Preview outfits for Human and Undead Hunters |
+| `Spell.dbc` | Six custom Taming Rod aura spells and six quest-complete spells |
 
-No `Spell.dbc` changes are needed: the six rods reuse the existing Taming Rod spell
-`19688`, and the module's `SpellScript` completes the matching quest.
+The six rods use custom aura spells; the module `AuraScript` completes the
+matching quest when the aura is removed. Existing core-race Taming Rods are
+untouched.
 
 ## Build
 
@@ -24,7 +27,7 @@ python client-patch/build_patch.py
 ```
 
 The script reads the client's own `Data/enUS/patch-enUS.MPQ`, modifies copies of the
-four DBCs in `client-patch/build/` (gitignored), and packages
+five DBCs in `client-patch/build/` (gitignored), and packages
 `client-patch/Patch-H.mpq` with `mpqcli`. It does not write inside the client
 directory.
 

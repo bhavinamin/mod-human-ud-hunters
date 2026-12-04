@@ -3,7 +3,6 @@
  * https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
-#include "Item.h"
 #include "Player.h"
 #include "QuestDef.h"
 #include "ScriptMgr.h"
@@ -14,44 +13,48 @@ namespace
 {
 struct TamingRodQuest
 {
-    uint32 ItemEntry;
+    uint32 AuraSpell;
     uint32 QuestId;
-    uint32 CreatureEntry;
+    uint32 FinalSpell;
 };
 
-// The six new rods all use the generic Taming Rod spell 19688. The item itself
-// identifies which Taming the Beast quest the player is on, and the target must
-// match the creature named in that quest.
+// Each custom rod spell is a copy of the classic Taming Rod aura. The aura is
+// removed after the tame channel completes; the matching final spell completes
+// the module quest. Existing core-race taming rods are not touched.
 constexpr TamingRodQuest TamingRodQuests[] =
 {
-    { 900000, 900004, 113   }, // Stonetusk Boar
-    { 900001, 900005, 525   }, // Mangy Wolf
-    { 900002, 900006, 822   }, // Young Forest Bear
-    { 900003, 900007, 900007 }, // Decrepit Darkhound (tameable module copy)
-    { 900004, 900008, 900008 }, // Cursed Darkhound (tameable module copy)
-    { 900005, 900009, 900006 } // Diseased Black Bear
+    { 900100, 900004, 900200 }, // Stonetusk Boar
+    { 900101, 900005, 900201 }, // Mangy Wolf
+    { 900102, 900006, 900202 }, // Young Forest Bear
+    { 900103, 900007, 900203 }, // Decrepit Darkhound (tameable module copy)
+    { 900104, 900008, 900204 }, // Cursed Darkhound (tameable module copy)
+    { 900105, 900009, 900205 }  // Diseased Black Bear
 };
 
-class spell_hun_taming_rod_quest : public SpellScript
+class spell_hun_taming_rod_aura : public AuraScript
 {
-    PrepareSpellScript(spell_hun_taming_rod_quest);
+    PrepareAuraScript(spell_hun_taming_rod_aura);
 
-    void HandleAfterHit()
+    void HandleAfterRemove(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
     {
         Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
-        Unit* target = GetHitUnit();
-        Item* castItem = GetCastItem();
-        if (!player || !target || !castItem)
+        if (!player || !GetTarget())
             return;
 
-        uint32 const itemEntry = castItem->GetEntry();
-        uint32 const creatureEntry = target->GetEntry();
+        AuraApplication const* application = GetTargetApplication();
+        if (application && application->GetRemoveMode() == AURA_REMOVE_BY_CANCEL)
+            return;
 
+        uint32 const spellId = GetId();
         for (TamingRodQuest const& rod : TamingRodQuests)
         {
-            if (rod.ItemEntry != itemEntry || rod.CreatureEntry != creatureEntry)
+            if (rod.AuraSpell != spellId)
                 continue;
 
+            if (player->GetQuestStatus(rod.QuestId) != QUEST_STATUS_INCOMPLETE)
+                return;
+
+            player->CastSpell(player, rod.FinalSpell, true);
             if (player->GetQuestStatus(rod.QuestId) == QUEST_STATUS_INCOMPLETE)
                 player->CompleteQuest(rod.QuestId);
             return;
@@ -60,12 +63,14 @@ class spell_hun_taming_rod_quest : public SpellScript
 
     void Register() override
     {
-        AfterHit += SpellHitFn(spell_hun_taming_rod_quest::HandleAfterHit);
+        AfterEffectRemove += AuraEffectRemoveFn(
+            spell_hun_taming_rod_aura::HandleAfterRemove,
+            EFFECT_1, SPELL_AURA_MOD_CHARM, AURA_EFFECT_HANDLE_REAL);
     }
 };
 }
 
 void AddSC_mod_human_ud_hunters()
 {
-    RegisterSpellScript(spell_hun_taming_rod_quest);
+    RegisterSpellScript(spell_hun_taming_rod_aura);
 }

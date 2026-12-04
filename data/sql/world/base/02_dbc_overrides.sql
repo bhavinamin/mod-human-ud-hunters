@@ -15,10 +15,11 @@ VALUES
     (900010, 12, 0, -1, -1, 3093,  0, 0),
     (900011, 12, 0, -1, -1, 7798,  0, 0);
 
-DELETE FROM `skillraceclassinfo_dbc` WHERE `ID` BETWEEN 900000 AND 900002;
+DELETE FROM `skillraceclassinfo_dbc` WHERE `ID` BETWEEN 900000 AND 900003;
 INSERT INTO `skillraceclassinfo_dbc`
     (`ID`, `SkillID`, `RaceMask`, `ClassMask`, `Flags`, `MinLevel`, `SkillTierID`, `SkillCostIndex`)
 VALUES
     (900000, 45,  17, 4, 128, 0, 0, 0), -- Bows, Human + Undead Hunter
-    (900001, 173, 17, 4, 128, 0, 0, 0), -- Daggers, Human + Undead Hunter
-    (900002, 46,  1,  4, 128, 0, 0, 0); -- Guns, Human Hunter
+    (900001, 173, 16, 4, 128, 0, 0, 0), -- Daggers, Undead Hunter
+    (900002, 46,  1,  4, 128, 0, 0, 0), -- Guns, Human Hunter
+    (900003, 55,  1,  4, 128, 0, 0, 0); -- Two-Handed Swords, Human Hunter

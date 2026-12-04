@@ -28,9 +28,13 @@ CHAR_BASE_INFO = "DBFilesClient/CharBaseInfo.dbc"
 ITEM = "DBFilesClient/Item.dbc"
 SKILL_RACE_CLASS_INFO = "DBFilesClient/SkillRaceClassInfo.dbc"
 CHAR_START_OUTFIT = "DBFilesClient/CharStartOutfit.dbc"
+SPELL = "DBFilesClient/Spell.dbc"
 
 NEW_RODS = range(900000, 900006)
 NEW_LETTERS = (900010, 900011)
+TAMING_AURA_BASE = 900100
+TAMING_FINAL_BASE = 900200
+TAMING_QUEST_IDS = tuple(range(900004, 900010))
 
 
 class DBCFile:
@@ -73,6 +77,11 @@ class DBCFile:
         if len(record) != self.record_size:
             raise ValueError(f"record size {len(record)} != {self.record_size}")
         self.records.append(record)
+
+    def add_string(self, text: str) -> int:
+        offset = len(self.string_block)
+        self.string_block += text.encode("utf-8") + b"\0"
+        return offset
 
 
 def run(command: list[str], cwd: Path | None = None) -> None:
@@ -152,7 +161,7 @@ def main() -> int:
     staging_dir.mkdir(parents=True)
     source_dir.mkdir(parents=True)
 
-    files = [CHAR_BASE_INFO, ITEM, SKILL_RACE_CLASS_INFO, CHAR_START_OUTFIT]
+    files = [CHAR_BASE_INFO, ITEM, SKILL_RACE_CLASS_INFO, CHAR_START_OUTFIT, SPELL]
     run(
         [
             str(mpqcli),
@@ -187,21 +196,47 @@ def main() -> int:
     # SkillRaceClassInfo.dbc: Bows/Daggers for both races, Guns for Humans.
     skill = DBCFile(source_dir / "DBFilesClient" / "SkillRaceClassInfo.dbc")
     skill.append(bytearray(struct.pack("<8I", 900000, 45, 17, 4, 128, 0, 0, 0)))
-    skill.append(bytearray(struct.pack("<8I", 900001, 173, 17, 4, 128, 0, 0, 0)))
+    skill.append(bytearray(struct.pack("<8I", 900001, 173, 16, 4, 128, 0, 0, 0)))
     skill.append(bytearray(struct.pack("<8I", 900002, 46, 1, 4, 128, 0, 0, 0)))
+    skill.append(bytearray(struct.pack("<8I", 900003, 55, 1, 4, 128, 0, 0, 0)))
     skill.write(staging_dir / "SkillRaceClassInfo.dbc")
 
     # CharStartOutfit.dbc: preview outfits copied from Dwarf and Orc Hunters.
     outfit = DBCFile(source_dir / "DBFilesClient" / "CharStartOutfit.dbc")
-    clone_outfit(outfit, 21, 900000, 1, 0)
-    clone_outfit(outfit, 49, 900001, 1, 1)
+    human_replacements = (
+        (12282, 23346, 2380, 17), # Battleworn Claymore
+    )
     undead_replacements = (
+        (12282, 2092, 6442, 13),  # Worn Dagger
         (2101, 5439, 21328, 18),  # Small Quiver
         (2504, 23347, 10671, 26), # Weathered Crossbow
     )
+    clone_outfit(outfit, 21, 900000, 1, 0, human_replacements)
+    clone_outfit(outfit, 49, 900001, 1, 1, human_replacements)
     clone_outfit(outfit, 16, 900002, 5, 0, undead_replacements)
     clone_outfit(outfit, 42, 900003, 5, 1, undead_replacements)
     outfit.write(staging_dir / "CharStartOutfit.dbc")
+
+    # Spell.dbc: six custom taming aura spells and six quest-complete spells.
+    # The aura spells are copies of 19688; the final spells are copies of 19678
+    # with EffectMiscValue_2 changed to the matching custom quest id.
+    spell = DBCFile(source_dir / "DBFilesClient" / "Spell.dbc")
+    taming_aura = spell.find(19688)
+    taming_final = spell.find(19678)
+    aura_name = spell.add_string("Taming Rod")
+    final_name = spell.add_string("Taming the Beast")
+    for index, quest_id in enumerate(TAMING_QUEST_IDS):
+        aura = bytearray(taming_aura)
+        struct.pack_into("<I", aura, 0, TAMING_AURA_BASE + index)
+        struct.pack_into("<I", aura, 136 * 4, aura_name)
+        spell.append(aura)
+
+        final = bytearray(taming_final)
+        struct.pack_into("<I", final, 0, TAMING_FINAL_BASE + index)
+        struct.pack_into("<i", final, 111 * 4, quest_id)
+        struct.pack_into("<I", final, 136 * 4, final_name)
+        spell.append(final)
+    spell.write(staging_dir / "Spell.dbc")
 
     if output.exists():
         output.unlink()

@@ -21,11 +21,12 @@ INSERT INTO `playercreateinfo_action` (`race`, `class`, `button`, `action`, `typ
 
 DELETE FROM `playercreateinfo_skills`
 WHERE `classMask` = 4
-  AND `skill` IN (45, 46, 173, 226)
+  AND `skill` IN (45, 46, 55, 173, 226)
   AND `raceMask` IN (1, 16, 17);
 INSERT INTO `playercreateinfo_skills` (`raceMask`, `classMask`, `skill`, `rank`, `comment`) VALUES
     (17, 4, 45,  0, 'Human/Undead Hunter - Bows'),
-    (17, 4, 173, 0, 'Human/Undead Hunter - Daggers'),
+    (16, 4, 173, 0, 'Undead Hunter - Daggers'),
+    (1,  4, 55,  0, 'Human Hunter - Two-Handed Swords'),
     (1,  4, 46,  0, 'Human Hunter - Guns'),
     (16, 4, 226, 0, 'Undead Hunter - Crossbows');
 
@@ -34,7 +35,7 @@ INSERT INTO `playercreateinfo_item` (`race`, `class`, `itemid`, `amount`, `Note`
     (1, 3, 148,   1,   'mod-human-ud-hunters'),
     (1, 3, 147,   1,   'mod-human-ud-hunters'),
     (1, 3, 129,   1,   'mod-human-ud-hunters'),
-    (1, 3, 12282, 1,   'mod-human-ud-hunters'),
+    (1, 3, 23346, 1,   'mod-human-ud-hunters'),
     (1, 3, 2102,  1,   'mod-human-ud-hunters'),
     (1, 3, 2508,  1,   'mod-human-ud-hunters'),
     (1, 3, 2516,  200, 'mod-human-ud-hunters'),
@@ -42,7 +43,7 @@ INSERT INTO `playercreateinfo_item` (`race`, `class`, `itemid`, `amount`, `Note`
     (5, 3, 127,   1,   'mod-human-ud-hunters'),
     (5, 3, 6126,  1,   'mod-human-ud-hunters'),
     (5, 3, 6127,  1,   'mod-human-ud-hunters'),
-    (5, 3, 12282, 1,   'mod-human-ud-hunters'),
+    (5, 3, 2092,  1,   'mod-human-ud-hunters'),
     (5, 3, 5439,  1,   'mod-human-ud-hunters'),
     (5, 3, 23347, 1,   'mod-human-ud-hunters'),
     (5, 3, 2512,  200, 'mod-human-ud-hunters'),

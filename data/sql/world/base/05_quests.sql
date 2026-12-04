@@ -202,6 +202,12 @@ INSERT INTO `creature_questender` (`id`, `quest`) VALUES
     (2879,   900010),
     (900005, 900011);
 
-DELETE FROM `spell_script_names` WHERE `ScriptName` = 'spell_hun_taming_rod_quest';
+DELETE FROM `spell_script_names`
+WHERE `ScriptName` IN ('spell_hun_taming_rod_quest', 'spell_hun_taming_rod_aura');
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
-    (19688, 'spell_hun_taming_rod_quest');
+    (900100, 'spell_hun_taming_rod_aura'),
+    (900101, 'spell_hun_taming_rod_aura'),
+    (900102, 'spell_hun_taming_rod_aura'),
+    (900103, 'spell_hun_taming_rod_aura'),
+    (900104, 'spell_hun_taming_rod_aura'),
+    (900105, 'spell_hun_taming_rod_aura');

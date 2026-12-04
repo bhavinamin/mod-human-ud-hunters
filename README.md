@@ -12,13 +12,14 @@ Implemented. Requires the client-side `client-patch/Patch-H.mpq` and the SQL in
 
 - Human `(1,3)` and Undead `(5,3)` Hunter character creation with the normal
   starting positions, action bars, armor, weapon, ammo, and quiver/pouch.
-- Human Gun and Undead Crossbow skill, plus Bow and Daggers for both.
+- Human Gun and Undead Crossbow skill; Humans use two-handed swords (no dagger), Undead use daggers.
 - Etched Letter (Human) and Etched Scroll (Undead) readable class letters.
 - Fealora Featherwind, Robert Rarrford, Sida Woolfred, Albert Camus, Ariel
   Gamblor, and William Zagort; Dark Ranger Clea is repurposed as a trainer.
 - The Hunter's Path breadcrumb, a three-part Taming the Beast chain per race, and
   Training the Beast at Karrina Mekenda / William Zagort.
-- Six new Taming Rods, one per tame, driven by a module `SpellScript`.
+- Stormwind and Undercity guard class-trainer directions for the new Hunters.
+- Six new Taming Rods with custom client/server spells, one per tame, driven by a module `AuraScript`.
 
 ## Requirements
 

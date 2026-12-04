@@ -4,6 +4,7 @@ client-patch/build/
 var/
 env/
 *.log
+bugs.md
 
 # Local configuration (keep the distributed template)
 conf/*.conf
