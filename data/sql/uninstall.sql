@@ -1,4 +1,4 @@
--- mod-human-ud-hunters: uninstall.
+﻿-- mod-human-ud-hunters: uninstall.
 -- Removes every row added by this module and restores the repurposed NPC.
 
 DELETE FROM `spell_script_names` WHERE `ScriptName` IN ('spell_hun_taming_rod_quest', 'spell_hun_taming_rod_aura');
@@ -18,6 +18,7 @@ DELETE FROM `creature` WHERE `guid` BETWEEN 9000000 AND 9000010 OR `guid` = 9000
 DELETE FROM `creature_template` WHERE `entry` BETWEEN 900000 AND 900008;
 
 UPDATE `creature_template` SET `npcflag` = 0 WHERE `entry` = 36224;
+UPDATE `creature_template` SET `type` = 3, `family` = 0, `type_flags` = 0 WHERE `entry` IN (1547, 1548);
 UPDATE `creature_template` SET `npcflag` = 49 WHERE `entry` = 2879;
 
 DELETE FROM `item_template` WHERE `entry` BETWEEN 900000 AND 900011;
@@ -36,6 +37,10 @@ DELETE FROM `playercreateinfo` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
 
 DELETE FROM `gossip_menu_option` WHERE `MenuID` = 2848 AND `OptionID` = 1;
 DELETE FROM `points_of_interest` WHERE `ID` = 9000;
+DELETE FROM `npc_text` WHERE `ID` IN (900001, 900002, 900003);
+DELETE FROM `gossip_menu` WHERE `MenuID` IN (900001, 900002, 900003);
+UPDATE `gossip_menu` SET `TextID` = 905 WHERE `MenuID` = 408;
+UPDATE `gossip_menu` SET `TextID` = 4266 WHERE `MenuID` = 3512;
 UPDATE `points_of_interest`
 SET `PositionX` = -8430.0, `PositionY` = 559.87, `Name` = 'Hunter Lodge'
 WHERE `ID` = 33;

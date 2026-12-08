@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license:
  * https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
@@ -16,6 +16,7 @@ struct TamingRodQuest
     uint32 AuraSpell;
     uint32 QuestId;
     uint32 FinalSpell;
+    uint32 CreatureEntry;
 };
 
 // Each custom rod spell is a copy of the classic Taming Rod aura. The aura is
@@ -23,12 +24,12 @@ struct TamingRodQuest
 // the module quest. Existing core-race taming rods are not touched.
 constexpr TamingRodQuest TamingRodQuests[] =
 {
-    { 900100, 900004, 900200 }, // Stonetusk Boar
-    { 900101, 900005, 900201 }, // Mangy Wolf
-    { 900102, 900006, 900202 }, // Young Forest Bear
-    { 900103, 900007, 900203 }, // Decrepit Darkhound (tameable module copy)
-    { 900104, 900008, 900204 }, // Cursed Darkhound (tameable module copy)
-    { 900105, 900009, 900205 }  // Diseased Black Bear
+    { 900100, 900004, 900200, 113   }, // Stonetusk Boar
+    { 900101, 900005, 900201, 525   }, // Mangy Wolf
+    { 900102, 900006, 900202, 822   }, // Young Forest Bear
+    { 900103, 900007, 900203, 1547  }, // Decrepit Darkhound
+    { 900104, 900008, 900204, 1548  }, // Cursed Darkhound
+    { 900105, 900009, 900205, 900006 }  // Diseased Black Bear
 };
 
 class spell_hun_taming_rod_aura : public AuraScript
@@ -38,7 +39,8 @@ class spell_hun_taming_rod_aura : public AuraScript
     void HandleAfterRemove(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
     {
         Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
-        if (!player || !GetTarget())
+        Unit* target = GetTarget();
+        if (!player || !target)
             return;
 
         AuraApplication const* application = GetTargetApplication();
@@ -48,13 +50,15 @@ class spell_hun_taming_rod_aura : public AuraScript
         uint32 const spellId = GetId();
         for (TamingRodQuest const& rod : TamingRodQuests)
         {
-            if (rod.AuraSpell != spellId)
+            if (rod.AuraSpell != spellId || rod.CreatureEntry != target->GetEntry())
                 continue;
 
             if (player->GetQuestStatus(rod.QuestId) != QUEST_STATUS_INCOMPLETE)
                 return;
 
-            player->CastSpell(player, rod.FinalSpell, true);
+            player->CastSpell(target, rod.FinalSpell, true);
+            player->SendSystemMessage("You have tamed " + target->GetName() + ".");
+            player->SendSystemMessage("The Taming the Beast objective is complete. Return to your trainer.");
             if (player->GetQuestStatus(rod.QuestId) == QUEST_STATUS_INCOMPLETE)
                 player->CompleteQuest(rod.QuestId);
             return;

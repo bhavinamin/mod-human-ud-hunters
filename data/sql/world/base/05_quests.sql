@@ -1,4 +1,4 @@
--- mod-human-ud-hunters: the Hunter's Path, Taming the Beast, Training the Beast,
+﻿-- mod-human-ud-hunters: the Hunter's Path, Taming the Beast, Training the Beast,
 -- and the two readable class letters. Quest text uses $N for the player name and
 -- $B$B for paragraph breaks.
 
@@ -211,3 +211,12 @@ INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
     (900103, 'spell_hun_taming_rod_aura'),
     (900104, 'spell_hun_taming_rod_aura'),
     (900105, 'spell_hun_taming_rod_aura');
+
+DELETE FROM `spell_script_names` WHERE `spell_id` BETWEEN 900200 AND 900205;
+INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
+    (900200, 'spell_hun_taming_the_beast'),
+    (900201, 'spell_hun_taming_the_beast'),
+    (900202, 'spell_hun_taming_the_beast'),
+    (900203, 'spell_hun_taming_the_beast'),
+    (900204, 'spell_hun_taming_the_beast'),
+    (900205, 'spell_hun_taming_the_beast');
