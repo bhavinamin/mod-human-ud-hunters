@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license:
  * https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
@@ -74,6 +74,19 @@ class spell_hun_taming_rod_aura : public AuraScript
     }
 };
 
+void ApplyDiseasedBearScale(Pet* pet)
+{
+    if (!pet || pet->getPetType() != HUNTER_PET || pet->GetEntry() != 900006)
+        return;
+
+    // The Diseased Black Bear is a level-9 quest tame. Bear-family pets use
+    // a level-scaled model; without this floor the level-9 scale is tiny.
+    // 0.8034 is the Bear-family (4) model scale at level 30.
+    constexpr float levelThirtyScale = 0.8034f;
+    if (pet->GetNativeObjectScale() < levelThirtyScale)
+        pet->SetObjectScale(levelThirtyScale);
+}
+
 class pet_diseased_bear_scale : public PetScript
 {
 public:
@@ -81,15 +94,18 @@ public:
 
     void OnPetAddToWorld(Pet* pet) override
     {
-        if (!pet || pet->getPetType() != HUNTER_PET || pet->GetCreatureTemplate()->Entry != 900006)
-            return;
+        ApplyDiseasedBearScale(pet);
+    }
+};
 
-        // The Diseased Black Bear is a level-9 quest tame. Bear-family pets use
-        // a level-scaled model; without this floor the level-9 scale is tiny.
-        // 0.8034 is the Bear-family (4) model scale at level 30.
-        constexpr float levelThirtyScale = 0.8034f;
-        if (pet->GetNativeObjectScale() < levelThirtyScale)
-            pet->SetObjectScale(levelThirtyScale);
+class player_diseased_bear_scale : public PlayerScript
+{
+public:
+    player_diseased_bear_scale() : PlayerScript("player_diseased_bear_scale") { }
+
+    void OnPlayerAfterGuardianInitStatsForLevel(Player* /*player*/, Guardian* guardian) override
+    {
+        ApplyDiseasedBearScale(guardian ? guardian->ToPet() : nullptr);
     }
 };
 }
@@ -97,5 +113,6 @@ public:
 void AddSC_mod_human_ud_hunters()
 {
     RegisterSpellScript(spell_hun_taming_rod_aura);
+    new player_diseased_bear_scale();
     new pet_diseased_bear_scale();
 }
