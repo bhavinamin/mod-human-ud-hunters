@@ -1,4 +1,4 @@
--- mod-human-ud-hunters: trainers, the Diseased Black Bear template, and spawns.
+﻿-- mod-human-ud-hunters: trainers, the Diseased Black Bear template, and spawns.
 
 DELETE FROM `creature_default_trainer` WHERE `CreatureId` BETWEEN 900000 AND 900005 OR `CreatureId` = 36224;
 DELETE FROM `creature_equip_template` WHERE `CreatureID` BETWEEN 900000 AND 900005;
@@ -34,9 +34,9 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
     (900000, 0, 3364, 1.0, 1.0, 0),
     (900001, 0, 3264, 1.0, 1.0, 0),
     (900002, 0, 12609, 1.0, 1.0, 0),
-    (900003, 0, 2855, 1.0, 1.0, 0),
+    (900003, 0, 5237, 1.0, 1.0, 0),
     (900004, 0, 2656, 1.0, 1.0, 0),
-    (900005, 0, 1646, 1.0, 1.0, 0),
+    (900005, 0, 2635, 1.0, 1.0, 0),
     (900006, 0, 1082, 1.0, 1.0, 0);
 
 INSERT INTO `creature_equip_template` (`CreatureID`, `ID`, `ItemID1`, `ItemID2`, `ItemID3`, `VerifiedBuild`) VALUES

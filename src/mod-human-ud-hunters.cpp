@@ -1,8 +1,9 @@
-﻿/*
+/*
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license:
  * https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "Pet.h"
 #include "Player.h"
 #include "QuestDef.h"
 #include "ScriptMgr.h"
@@ -30,22 +31,6 @@ constexpr TamingRodQuest TamingRodQuests[] =
     { 900103, 900007, 900203, 1547  }, // Decrepit Darkhound
     { 900104, 900008, 900204, 1548  }, // Cursed Darkhound
     { 900105, 900009, 900205, 900006 }  // Diseased Black Bear
-};
-
-class player_human_ud_hunter_training : public PlayerScript
-{
-public:
-    player_human_ud_hunter_training() : PlayerScript("player_human_ud_hunter_training") { }
-
-    void OnPlayerCompleteQuest(Player* player, Quest const* quest) override
-    {
-        if (!player || !quest)
-            return;
-
-        uint32 const questId = quest->GetQuestId();
-        if (questId == 900010 || questId == 900011)
-            player->learnSpell(5149, false); // Beast Training (pet training UI)
-    }
 };
 
 class spell_hun_taming_rod_aura : public AuraScript
@@ -88,10 +73,29 @@ class spell_hun_taming_rod_aura : public AuraScript
             EFFECT_1, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
     }
 };
+
+class pet_diseased_bear_scale : public PetScript
+{
+public:
+    pet_diseased_bear_scale() : PetScript("pet_diseased_bear_scale") { }
+
+    void OnPetAddToWorld(Pet* pet) override
+    {
+        if (!pet || pet->getPetType() != HUNTER_PET || pet->GetCreatureTemplate()->Entry != 900006)
+            return;
+
+        // The Diseased Black Bear is a level-9 quest tame. Bear-family pets use
+        // a level-scaled model; without this floor the level-9 scale is tiny.
+        // 0.8034 is the Bear-family (4) model scale at level 30.
+        constexpr float levelThirtyScale = 0.8034f;
+        if (pet->GetNativeObjectScale() < levelThirtyScale)
+            pet->SetObjectScale(levelThirtyScale);
+    }
+};
 }
 
 void AddSC_mod_human_ud_hunters()
 {
     RegisterSpellScript(spell_hun_taming_rod_aura);
-    new player_human_ud_hunter_training();
+    new pet_diseased_bear_scale();
 }

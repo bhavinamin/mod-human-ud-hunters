@@ -87,14 +87,14 @@ VALUES
      'Return to Ariel Gamblor in Brill.',
      900005, 1, 0),
     -- Training the Beast (Human)
-    (900010, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5149, 0, 8, 1,
+    (900010, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5300, 0, 8, 1,
      'Training the Beast',
      'Speak with Karrina Mekenda in Stormwind.',
      'You now have the power to tame a pet, but you must also gain the skills to train it.$B$BUp the road is the magestic city of Stormwind. There you must speak to one of our dwarven allies, Karrina Mekenda. She''s the friendly sort and will give you the ability to train your new pet.$B$BTreat your companion well $N, few things compare to the loyalty of pets.',
      'Speak with Karrina Mekenda in Stormwind.',
      0, 0, 0),
     -- Training the Beast (Undead)
-    (900011, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5149, 0, 8, 16,
+    (900011, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5300, 0, 8, 16,
      'Training the Beast',
      'Speak with William Zagort in the Undercity.',
      'You''ve certainly got knack for taming the most wild of wildkin. I have no doubt that you will be train and raise a monsterous companion.$B$B<Ariel smirks>$B$BGo see William Zagort in the Undercity. He''ll teach you how to train your drago -- pet.',
