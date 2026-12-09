@@ -54,7 +54,7 @@ The final path must be exactly:
 azerothcore-wotlk/
 └── modules/
     └── mod-human-ud-hunters/
-        ├── CMakeLists.txt
+        ├── README.md
         ├── src/
         ├── data/
         └── client-patch/
