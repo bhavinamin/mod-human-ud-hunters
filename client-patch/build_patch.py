@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Build the client-side Patch-H.mpq for mod-human-ud-hunters.
 
 The script reads the client's own DBCs from Data/enUS/patch-enUS.MPQ, adds the
@@ -35,6 +35,14 @@ NEW_LETTERS = (900010, 900011)
 TAMING_AURA_BASE = 900100
 TAMING_FINAL_BASE = 900200
 TAMING_QUEST_IDS = tuple(range(900004, 900010))
+TAMING_DESCRIPTIONS = (
+    "Tame a Stonetusk Boar with this rod.",
+    "Tame a Mangy Wolf with this rod.",
+    "Tame a Young Forest Bear with this rod.",
+    "Tame a Decrepit Darkhound with this rod.",
+    "Tame a Cursed Darkhound with this rod.",
+    "Tame a Diseased Black Bear with this rod.",
+)
 
 
 class DBCFile:
@@ -77,6 +85,9 @@ class DBCFile:
         if len(record) != self.record_size:
             raise ValueError(f"record size {len(record)} != {self.record_size}")
         self.records.append(record)
+
+    def remove_ids(self, ids: set[int]) -> None:
+        self.records = [r for r in self.records if struct.unpack_from("<I", r, 0)[0] not in ids]
 
     def add_string(self, text: str) -> int:
         offset = len(self.string_block)
@@ -187,6 +198,7 @@ def main() -> int:
 
     # Item.dbc: six rods and two readable letters.
     item = DBCFile(source_dir / "DBFilesClient" / "Item.dbc")
+    item.remove_ids(set(range(900000, 900012)))
     for entry in NEW_RODS:
         item.append(bytearray(struct.pack("<8I", entry, 12, 0, 0xFFFFFFFF, 0xFFFFFFFF, 26595, 0, 0)))
     for entry, display in zip(NEW_LETTERS, (3093, 7798)):
@@ -195,6 +207,7 @@ def main() -> int:
 
     # SkillRaceClassInfo.dbc: Bows/Daggers for both races, Guns for Humans.
     skill = DBCFile(source_dir / "DBFilesClient" / "SkillRaceClassInfo.dbc")
+    skill.remove_ids(set(range(900000, 900004)))
     skill.append(bytearray(struct.pack("<8I", 900000, 45, 17, 4, 128, 0, 0, 0)))
     skill.append(bytearray(struct.pack("<8I", 900001, 173, 16, 4, 128, 0, 0, 0)))
     skill.append(bytearray(struct.pack("<8I", 900002, 46, 1, 4, 128, 0, 0, 0)))
@@ -203,6 +216,7 @@ def main() -> int:
 
     # CharStartOutfit.dbc: preview outfits copied from Dwarf and Orc Hunters.
     outfit = DBCFile(source_dir / "DBFilesClient" / "CharStartOutfit.dbc")
+    outfit.remove_ids(set(range(900000, 900004)))
     human_replacements = (
         (12282, 23346, 2380, 17), # Battleworn Claymore
     )
@@ -221,6 +235,7 @@ def main() -> int:
     # The aura spells are copies of 19688; the final spells are copies of 19678
     # with EffectMiscValue_2 changed to the matching custom quest id.
     spell = DBCFile(source_dir / "DBFilesClient" / "Spell.dbc")
+    spell.remove_ids(set(range(900100, 900106)) | set(range(900200, 900206)))
     taming_aura = spell.find(19688)
     taming_final = spell.find(19678)
     aura_name = spell.add_string("Taming Rod")
@@ -229,6 +244,7 @@ def main() -> int:
         aura = bytearray(taming_aura)
         struct.pack_into("<I", aura, 0, TAMING_AURA_BASE + index)
         struct.pack_into("<I", aura, 136 * 4, aura_name)
+        struct.pack_into("<I", aura, 170 * 4, spell.add_string(TAMING_DESCRIPTIONS[index]))
         spell.append(aura)
 
         final = bytearray(taming_final)

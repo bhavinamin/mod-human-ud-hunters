@@ -19,16 +19,16 @@ VALUES
     -- Etched Letter (Human)
     (900000, 2, 1, 1, -261, 0, 0, 0, 3, 0, 0, 0, 900010, 0, 1,
      'Etched Letter',
-     'A letter from Fealora Featherwind.',
+     'Seek out Fealora Featherwind near Northshire Abbey.',
      'I was asked to bring this to your attention as soon as you returned from the kobold camps, $N. It appears to be a letter sealed with the insignia of Fealora Featherwind, our local huntsman..erm...woman. I wouldn''t hesitate to read it before you go about any other business here in the Abbey.',
-     'Speak with Fealora Featherwind outside Northshire Abbey.',
+     'Seek out Fealora Featherwind near Northshire Abbey.',
      0, 0, 0),
     -- Etched Scroll (Undead)
     (900001, 2, 1, 1, -261, 0, 0, 0, 3, 0, 0, 0, 900011, 0, 16,
      'Etched Scroll',
-     'A scroll from Albert Camus.',
+     'Find Albert Camus in Deathknell.',
      'Ah, while you were off dealing with the mindless Scourge, this scroll arrived for you. Albert Camus has spent a considerable amount of time with the Dark Lady''s rangers. Take some time to read it and seek him out.',
-     'Speak with Albert Camus in Deathknell.',
+     'Find Albert Camus in Deathknell.',
      0, 0, 0),
     -- The Hunter's Path (Human)
     (900002, 2, -1, 10, -261, 0, 0, 900004, 1, 0, 0, 0, 0, 8, 1,
@@ -87,14 +87,14 @@ VALUES
      'Return to Ariel Gamblor in Brill.',
      900005, 1, 0),
     -- Training the Beast (Human)
-    (900010, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5300, 0, 8, 1,
+    (900010, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5149, 0, 8, 1,
      'Training the Beast',
      'Speak with Karrina Mekenda in Stormwind.',
      'You now have the power to tame a pet, but you must also gain the skills to train it.$B$BUp the road is the magestic city of Stormwind. There you must speak to one of our dwarven allies, Karrina Mekenda. She''s the friendly sort and will give you the ability to train your new pet.$B$BTreat your companion well $N, few things compare to the loyalty of pets.',
      'Speak with Karrina Mekenda in Stormwind.',
      0, 0, 0),
     -- Training the Beast (Undead)
-    (900011, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5300, 0, 8, 16,
+    (900011, 2, -1, 10, -261, 0, 0, 0, 3, 0, 23357, 5149, 0, 8, 16,
      'Training the Beast',
      'Speak with William Zagort in the Undercity.',
      'You''ve certainly got knack for taming the most wild of wildkin. I have no doubt that you will be train and raise a monsterous companion.$B$B<Ariel smirks>$B$BGo see William Zagort in the Undercity. He''ll teach you how to train your drago -- pet.',

@@ -32,6 +32,22 @@ constexpr TamingRodQuest TamingRodQuests[] =
     { 900105, 900009, 900205, 900006 }  // Diseased Black Bear
 };
 
+class player_human_ud_hunter_training : public PlayerScript
+{
+public:
+    player_human_ud_hunter_training() : PlayerScript("player_human_ud_hunter_training") { }
+
+    void OnPlayerCompleteQuest(Player* player, Quest const* quest) override
+    {
+        if (!player || !quest)
+            return;
+
+        uint32 const questId = quest->GetQuestId();
+        if (questId == 900010 || questId == 900011)
+            player->learnSpell(5149, false); // Beast Training (pet training UI)
+    }
+};
+
 class spell_hun_taming_rod_aura : public AuraScript
 {
     PrepareAuraScript(spell_hun_taming_rod_aura);
@@ -77,4 +93,5 @@ class spell_hun_taming_rod_aura : public AuraScript
 void AddSC_mod_human_ud_hunters()
 {
     RegisterSpellScript(spell_hun_taming_rod_aura);
+    new player_human_ud_hunter_training();
 }
