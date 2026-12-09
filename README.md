@@ -91,6 +91,27 @@ docker compose logs ac-db-import
 
 ## 3. Apply the module SQL
 
+### Does AzerothCore auto-apply module SQL?
+
+AzerothCore's `ac-db-import` service **can** auto-apply module SQL, but only when
+the module keeps its database files under a directory such as
+`data/sql/db-world/`. The Docker import image must also be rebuilt so that it
+contains the module's files. The relevant code is:
+
+- `src/tools/dbimport/Main.cpp` loads the module list from `AC_MODULES_LIST`.
+- `src/server/database/Updater/UpdateFetcher.cpp` scans
+  `modules/<module>/data/sql/<directory containing db-world>`.
+- `apps/docker/Dockerfile` copies `modules/` into the `db-import` image.
+
+This module intentionally uses the legacy/manual layout
+`data/sql/world/base/`. That directory is **not** scanned by the automatic module
+updater, so the import container does not apply these files. The manual step
+below is required.
+
+Keeping this SQL manual also lets it run **after**
+`mod-individual-progression`; its action-bar and Undercity gossip rows must
+override IPP's rows and cannot rely on automatic module ordering.
+
 Apply the files in `data/sql/world/base/` in filename order. They are idempotent
 and can be reapplied after a module update.
 
