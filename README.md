@@ -1,45 +1,48 @@
 # mod-human-ud-hunters
 
-An AzerothCore WotLK 3.3.5a module that makes **Human** and **Undead Hunters**
-playable and gives them a complete Hunter onboarding chain.
+An AzerothCore WotLK 3.3.5a module that allows the creation of Human and Undead hunters. Module includes class trainers and taming quests for both races. 
 
-## Status
+<img src="https://i.postimg.cc/90SZfGQd/Wo-WScrn-Shot-120926-115744.jpg" width="500"/>
+<img src="https://i.postimg.cc/6q1LGkY6/Wo-WScrn-Shot-120926-120017.jpg" width="500" />
 
-Ready for release. The module includes:
 
-- Server C++ scripts
-- World database SQL
-- A client-side `Patch-H.mpq`
-- Docker-oriented installation instructions below
+>*AI Disclaimer*: This module was developed with the assistance of AI, it would not be possible for me to do so at such speed without it. I have tried to review and test the code
+>and in-game behavior to the best of my ability to ensure that your experience feels as "hand-coded" as possible. I believe in responsible use of AI that includes the following tenets: 
+>
+>- ReadMes are actually humanely readable and easy to follow
+>- In-game flavor text, lore, and gossip have a human touch and are hand-crafted
+>- In-game core functionality and behaviors are tested/reviewed. 
+>
+> This does not mean bugs won't exist, it means I will review them and try to understand their behaviors instead of blindly throwing them into an AI. 
 
+
+---
 ## Features
 
-- Human `(1,3)` and Undead `(5,3)` Hunter character creation, using the normal
-  starting locations, action bars, armor, weapons, ammo, and quiver/pouch.
-- Human Guns and two-handed swords; Undead Crossbows and daggers.
-- Etched Letter (Human) and Etched Scroll (Undead) readable class letters.
-- New Hunter trainers, an Undercity pet trainer, and Dark Ranger Clea
-  repurposed as a Hunter trainer.
-- The Hunter's Path breadcrumb, a three-part Taming the Beast chain per race, and
-  Training the Beast.
-- Stormwind and Undercity guard class-trainer directions.
-- Six custom Taming Rods with per-target spell data.
-- A custom pet family for the Diseased Black Bear so its size and low-level
-  abilities are correct.
+
+
+- Humans and Undead have the Hunter class selectable on character creation. 
+- Humans start with profieciency in guns and two-handed swords, Forsaken start with crossbows and daggers.
+- Level 2 quests "Etched Letter" (Human) and "Etched Scroll" (Undead) have been added in line with other race starts, the letters are readable and are handed in to the starting zone trainers. 
+  - Fealora Featherwind has arrived to Northshire Abbey to recruit new hunters. 
+  - Albert Camus is residing in Deathknell. 
+- The Hunter's Path breadcrumb is available to hunters at level 10, it is offered by tainers in Stormwind and Undercity. 
+  - Dark Ranger Clea, while not enthusiastic about pets, has heard of a trainer in Brill who can help you tame your pet. 
+  - Sida Woolfred notes that his hunting buddy frequents the Goldshire Inn and is adept at taming the wild.
+  - Can't find these trainers? Ask a guard! Guards have been updated to have their gossip point you to the new trainers. 
+- Each race has 3 tame quests with their own specific taming rods and target animals, in line with the other race hunter quests. 
+- After getting your first pet, you may have to train it! Or untrain it. Pet trainers have been added to both cities along with a quest to lead you to them. 
 
 ## Requirements
 
-- An AzerothCore WotLK 3.3.5a server checkout that uses the standard
-  `docker compose` stack.
-- Docker Engine or Docker Desktop with Compose v2.
-- A 3.3.5a client.
-- The server checkout must have `modules/` enabled. AzerothCore's default build
-  uses `-DMODULES=static`.
+- An AzerothCore WotLK 3.3.5a server with a modules folder. 
 
-The module does **not** require a `.conf` file and does **not** modify core C++
-or core SQL.
 
-## 1. Place the module
+The module does **not** come with a configuration file. 
+
+---
+## Installation 
+### 1. Place the module
 
 From the root of your AzerothCore checkout:
 
@@ -60,8 +63,7 @@ azerothcore-wotlk/
         └── client-patch/
 ```
 
-The static module loader discovers the directory automatically. You do not need
-to edit the core `CMakeLists.txt`.
+
 
 ## 2. Build and start the Docker stack
 
@@ -98,10 +100,7 @@ the module keeps its database files under a directory such as
 `data/sql/db-world/`. The Docker import image must also be rebuilt so that it
 contains the module's files. The relevant code is:
 
-- `src/tools/dbimport/Main.cpp` loads the module list from `AC_MODULES_LIST`.
-- `src/server/database/Updater/UpdateFetcher.cpp` scans
-  `modules/<module>/data/sql/<directory containing db-world>`.
-- `apps/docker/Dockerfile` copies `modules/` into the `db-import` image.
+
 
 This module intentionally uses the legacy/manual layout
 `data/sql/world/base/`. That directory is **not** scanned by the automatic module
@@ -112,8 +111,7 @@ Keeping this SQL manual also lets it run **after**
 `mod-individual-progression`; its action-bar and Undercity gossip rows must
 override IPP's rows and cannot rely on automatic module ordering.
 
-Apply the files in `data/sql/world/base/` in filename order. They are idempotent
-and can be reapplied after a module update.
+Apply the files in `data/sql/world/base/` in filename order. 
 
 **Important:** if you use `mod-individual-progression`, apply its SQL first.
 `mod-individual-progression` rewrites `playercreateinfo_action` and the Undercity
@@ -180,17 +178,7 @@ startup:
 docker compose restart ac-worldserver
 ```
 
-This disconnects players who are currently online. Check the boot log:
 
-```bash
-docker compose logs -f ac-worldserver
-```
-
-Wait for:
-
-```text
-World Initialized
-```
 
 ## 5. Install the client patch
 
@@ -203,7 +191,7 @@ modules/mod-human-ud-hunters/client-patch/Patch-H.mpq
 into the client's `Data` folder:
 
 ```text
-C:\Games\WOTLK\Data\Patch-H.mpq
+C:\{WoTLK Installation Folder}\Data\Patch-H.mpq
 ```
 
 On Linux/macOS:
@@ -213,11 +201,6 @@ cp modules/mod-human-ud-hunters/client-patch/Patch-H.mpq \
   "/path/to/World of Warcraft/Data/Patch-H.mpq"
 ```
 
-Then delete the client's `Cache/WDB` folder:
-
-```text
-C:\Games\WOTLK\Cache\WDB
-```
 
 `Patch-H.mpq` contains the custom character-creation rows, items, skills,
 starting outfits, taming spells, and the Diseased Bear pet family. It is
@@ -235,50 +218,7 @@ C:\Games\WOTLK\Data\enUS\patch-enUS-H.mpq
 Then fully exit and relaunch the client, and clear `Cache/WDB` again. A logout is
 not enough; the client loads MPQs only at process startup.
 
-## 6. Verify the installation
-
-Check the core rows:
-
-```bash
-docker compose exec -T ac-database \
-  mysql -uroot -ppassword acore_world -e "
-    SELECT race, class FROM playercreateinfo WHERE (race,class) IN ((1,3),(5,3));
-    SELECT entry, name FROM creature_template WHERE entry BETWEEN 900000 AND 900006;
-    SELECT ID, LogTitle FROM quest_template WHERE ID BETWEEN 900000 AND 900011;
-  "
-```
-
-Then create a new Human or Undead Hunter and check:
-
-- The combination is selectable.
-- Human starts with Battleworn Claymore and no dagger skill.
-- Undead starts with Worn Dagger.
-- The level-2 Etched Letter/Scroll arrives.
-- The trainers and Taming chain work.
-- The Diseased Black Bear is normal-sized and only learns Growl at level 9.
-
-## Updating the module
-
-```bash
-cd modules/mod-human-ud-hunters
-git pull
-
-cd ../..
-docker compose build ac-worldserver
-docker compose up -d
-
-# Reapply the SQL after backing up the world database
-for sql in modules/mod-human-ud-hunters/data/sql/world/base/*.sql; do
-  docker compose exec -T ac-database \
-    mysql -uroot -ppassword acore_world < "$sql"
-done
-
-docker compose restart ac-worldserver
-```
-
-Replace `client-patch/Patch-H.mpq` in the client and clear `Cache/WDB` whenever
-the patch changes.
-
+---
 ## Uninstall
 
 1. Apply the uninstall SQL:
@@ -303,61 +243,7 @@ the patch changes.
 The uninstall SQL removes the module's rows and restores the NPCs the module
 repurposed. It does not delete existing characters.
 
-## Troubleshooting
-
-### `Table 'acore_world.…' doesn't exist`
-
-`ac-db-import` has not finished or failed. Check:
-
-```bash
-docker compose ps -a
-docker compose logs ac-db-import
-```
-
-Wait for `Exited (0)`, then apply the module SQL.
-
-### `Unknown column …`
-
-Your AzerothCore database schema is older than the source checkout. Update the
-Docker stack/database before adding the module.
-
-### The module is not loaded
-
-Check the worldserver build output for:
-
-```text
-mod-human-ud-hunters
-```
-
-Then rebuild:
-
-```bash
-docker compose build --no-cache ac-worldserver
-docker compose up -d
-```
-
-### SQL commands cannot connect
-
-Use the same root password as the compose stack. The default is `password`; if
-you set `DOCKER_DB_ROOT_PASSWORD`, use that value.
-
-### Character creation still rejects the combination
-
-See “If Human/Undead Hunter is still rejected” above. Make sure the client was
-fully restarted, not just logged out.
-
-### Taming Rod text is still the old Plainstrider text
-
-The updated `Patch-H.mpq` is not loaded. Replace the client patch and clear
-`Cache/WDB`.
-
-## Layout
-
-```text
-src/                 C++ scripts and module loader
-data/sql/            module install, verify, and uninstall SQL
-client-patch/        Prebuilt Patch-H.mpq and its contents reference
-```
+---
 
 ## Design notes
 
