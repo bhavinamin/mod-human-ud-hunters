@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build the client-side Patch-H.mpq for mod-human-ud-hunters.
 
 The script reads the client's own DBCs from Data/enUS/patch-enUS.MPQ, adds the
@@ -29,6 +29,7 @@ ITEM = "DBFilesClient/Item.dbc"
 SKILL_RACE_CLASS_INFO = "DBFilesClient/SkillRaceClassInfo.dbc"
 CHAR_START_OUTFIT = "DBFilesClient/CharStartOutfit.dbc"
 SPELL = "DBFilesClient/Spell.dbc"
+CREATURE_FAMILY = "DBFilesClient/CreatureFamily.dbc"
 
 NEW_RODS = range(900000, 900006)
 NEW_LETTERS = (900010, 900011)
@@ -172,7 +173,7 @@ def main() -> int:
     staging_dir.mkdir(parents=True)
     source_dir.mkdir(parents=True)
 
-    files = [CHAR_BASE_INFO, ITEM, SKILL_RACE_CLASS_INFO, CHAR_START_OUTFIT, SPELL]
+    files = [CHAR_BASE_INFO, ITEM, SKILL_RACE_CLASS_INFO, CHAR_START_OUTFIT, SPELL, CREATURE_FAMILY]
     run(
         [
             str(mpqcli),
@@ -253,6 +254,26 @@ def main() -> int:
         struct.pack_into("<I", final, 136 * 4, final_name)
         spell.append(final)
     spell.write(staging_dir / "Spell.dbc")
+
+    # CreatureFamily.dbc: custom spell-less family for the Diseased Black Bear.
+    family = DBCFile(source_dir / "DBFilesClient" / "CreatureFamily.dbc")
+    family.remove_ids({100})
+    bear_family = bytearray(family.find(4))
+    struct.pack_into("<I", bear_family, 0, 100)
+    struct.pack_into("<f", bear_family, 4, 1.0)   # MinScale
+    struct.pack_into("<I", bear_family, 8, 1)     # MinScaleLevel
+    struct.pack_into("<f", bear_family, 12, 1.0)  # MaxScale
+    struct.pack_into("<I", bear_family, 16, 60)   # MaxScaleLevel
+    struct.pack_into("<I", bear_family, 20, 0)    # SkillLine_1
+    struct.pack_into("<I", bear_family, 24, 0)    # SkillLine_2
+    struct.pack_into("<I", bear_family, 28, 63)   # PetFoodMask
+    struct.pack_into("<I", bear_family, 32, 1)    # PetTalentType (Bear)
+    struct.pack_into("<I", bear_family, 36, 1)    # CategoryEnumID
+    for offset in range(40, 40 + 16 * 4, 4):
+        struct.pack_into("<I", bear_family, offset, 0)
+    struct.pack_into("<I", bear_family, 40, family.add_string("Diseased Bear"))
+    family.append(bear_family)
+    family.write(staging_dir / "CreatureFamily.dbc")
 
     if output.exists():
         output.unlink()

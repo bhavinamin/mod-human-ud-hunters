@@ -26,6 +26,7 @@ DELETE FROM `page_text` WHERE `ID` IN (900000, 900001);
 DELETE FROM `item_dbc` WHERE `ID` BETWEEN 900000 AND 900011;
 DELETE FROM `skillraceclassinfo_dbc` WHERE `ID` BETWEEN 900000 AND 900003;
 DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 900100 AND 900105 OR `ID` BETWEEN 900200 AND 900205;
+DELETE FROM `creaturefamily_dbc` WHERE `ID` = 100;
 
 DELETE FROM `playercreateinfo_item` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
 DELETE FROM `playercreateinfo_skills`

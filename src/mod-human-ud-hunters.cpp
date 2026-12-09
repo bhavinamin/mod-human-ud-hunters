@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license:
  * https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
@@ -75,52 +75,11 @@ class spell_hun_taming_rod_aura : public AuraScript
     }
 };
 
-// The Diseased Black Bear is a level-9 quest tame whose template is a copy of a
-// much higher-level bear. Its original model scale is 1.0; the normal pet
-// family scale would shrink it. It also inherits family abilities that are not
-// valid at level 9 (Claw Rank 2 and Swipe). Suppress those notifications while
-// the level-up spell list is applied, then keep only Growl on the finished pet.
+// The Diseased Black Bear uses a custom, spell-less pet family so that family
+// level-up data cannot grant Claw/Swipe at low level. Growl is taught explicitly
+// and the family scale is fixed at 1.0 in the client/server DBC data.
 constexpr uint32 DISEASED_BEAR_ENTRY = 900006;
 constexpr uint32 DISEASED_BEAR_GROWL = 2649;
-constexpr uint32 DISEASED_BEAR_CLAW = 16828;
-constexpr uint32 DISEASED_BEAR_SWIPE = 50256;
-
-void PrepareDiseasedBear(Pet* pet)
-{
-    if (!pet || pet->getPetType() != HUNTER_PET || pet->GetEntry() != DISEASED_BEAR_ENTRY)
-        return;
-
-    if (pet->GetLevel() <= 9)
-        pet->SetLoading(true); // suppress per-spell learned packets during init
-
-    pet->SetObjectScale(1.0f);
-}
-
-void FinishDiseasedBear(Pet* pet)
-{
-    if (!pet || pet->getPetType() != HUNTER_PET || pet->GetEntry() != DISEASED_BEAR_ENTRY)
-        return;
-
-    pet->SetObjectScale(1.0f);
-
-    if (pet->GetLevel() <= 9)
-    {
-        pet->unlearnSpell(DISEASED_BEAR_CLAW, false, true);
-        pet->unlearnSpell(DISEASED_BEAR_SWIPE, false, true);
-        pet->SetLoading(false);
-
-        if (Player* owner = pet->GetOwner())
-        {
-            if (pet->m_spells.find(DISEASED_BEAR_GROWL) != pet->m_spells.end())
-            {
-                WorldPackets::Pet::PetLearnedSpell packet;
-                packet.SpellID = DISEASED_BEAR_GROWL;
-                owner->SendDirectMessage(packet.Write());
-            }
-            owner->PetSpellInitialize();
-        }
-    }
-}
 
 class pet_diseased_bear : public PetScript
 {
@@ -129,25 +88,23 @@ public:
 
     void OnPetAddToWorld(Pet* pet) override
     {
-        FinishDiseasedBear(pet);
-    }
-};
+        if (!pet || pet->getPetType() != HUNTER_PET || pet->GetEntry() != DISEASED_BEAR_ENTRY)
+            return;
 
-class player_diseased_bear : public PlayerScript
-{
-public:
-    player_diseased_bear() : PlayerScript("player_diseased_bear") { }
+        pet->unlearnSpell(16828, false, true); // Claw (Rank 2)
+        pet->unlearnSpell(50256, false, true); // Swipe (Rank 1)
 
-    void OnPlayerAfterGuardianInitStatsForLevel(Player* /*player*/, Guardian* guardian) override
-    {
-        PrepareDiseasedBear(guardian ? guardian->ToPet() : nullptr);
+        if (pet->m_spells.find(DISEASED_BEAR_GROWL) == pet->m_spells.end())
+        {
+            pet->learnSpell(DISEASED_BEAR_GROWL);
+            if (Player* owner = pet->GetOwner())
+                owner->PetSpellInitialize();
+        }
     }
 };
 }
-
 void AddSC_mod_human_ud_hunters()
 {
     RegisterSpellScript(spell_hun_taming_rod_aura);
-    new player_diseased_bear();
     new pet_diseased_bear();
 }

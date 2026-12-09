@@ -1,4 +1,4 @@
-# Module SQL
+﻿# Module SQL
 
 This directory contains the server-side install for `mod-human-ud-hunters`.
 Everything targets `acore_world`; the module does not change `acore_characters` or
@@ -17,6 +17,7 @@ Apply in filename order from `data/sql/world/base/`:
 | `05_quests.sql` | Etched Letter/Scroll, The Hunter's Path, Taming, Training, quest text, quest links, rod spell scripts |
 | `06_guards.sql` | Stormwind/Undercity guard class-trainer gossip and POI entries |
 | `07_taming_spells.sql` | Server-side `spell_dbc` rows for the six custom taming spells |
+| `08_pet_family.sql` | Custom Diseased Bear pet family (spell-less, 1.0 scale) |
 
 `data/sql/uninstall.sql` removes every row the module adds.
 
@@ -26,7 +27,7 @@ Apply in filename order from `data/sql/world/base/`:
    `player_starting_skillbars.sql` deletes and reinserts `playercreateinfo_action`
    rows, so this module's action bars must be written afterwards.
 2. **Snapshot first.** At minimum:
-   `python .agents/tools/db_snapshot.py snapshot --db acore_world --tables playercreateinfo,playercreateinfo_action,playercreateinfo_skills,playercreateinfo_item,item_template,item_dbc,skillraceclassinfo_dbc,spell_dbc,creature_template,creature,creature_template_model,creature_default_trainer,creature_equip_template,quest_template,quest_template_addon,quest_offer_reward,quest_request_items,quest_details,creature_queststarter,creature_questender,page_text,spell_script_names,gossip_menu_option,points_of_interest --name before-human-ud-hunters`
+   `python .agents/tools/db_snapshot.py snapshot --db acore_world --tables playercreateinfo,playercreateinfo_action,playercreateinfo_skills,playercreateinfo_item,item_template,item_dbc,skillraceclassinfo_dbc,spell_dbc,creaturefamily_dbc,creature_template,creature,creature_template_model,creature_default_trainer,creature_equip_template,quest_template,quest_template_addon,quest_offer_reward,quest_request_items,quest_details,creature_queststarter,creature_questender,page_text,spell_script_names,gossip_menu_option,points_of_interest --name before-human-ud-hunters`
 3. Run the files in order:
 
    Linux/macOS:
@@ -39,6 +40,7 @@ Apply in filename order from `data/sql/world/base/`:
    mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/05_quests.sql
    mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/06_guards.sql
    mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/07_taming_spells.sql
+   mysql -h 127.0.0.1 -u root -p acore_world < data/sql/world/base/08_pet_family.sql
    ```
 
    Windows admins can use HeidiSQL or the MySQL Command Line Client and run the
