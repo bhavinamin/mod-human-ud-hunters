@@ -48,7 +48,7 @@ From the root of your AzerothCore checkout:
 
 ```bash
 cd azerothcore-wotlk
-git clone <your-module-repository-url> modules/mod-human-ud-hunters
+git clone https://github.com/bhavinamin/mod-human-ud-hunters.git modules/mod-human-ud-hunters
 ```
 
 The final path must be exactly:
