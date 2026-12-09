@@ -15,29 +15,13 @@ replacement server DBC files.
 | `SkillRaceClassInfo.dbc` | Bows (45) for races 1+5; Daggers (173) for race 5; Guns (46) and 2H Swords (55) for race 1 |
 | `CharStartOutfit.dbc` | Preview outfits for Human and Undead Hunters |
 | `Spell.dbc` | Six custom Taming Rod aura spells and six quest-complete spells |
+| `CreatureFamily.dbc` | Custom Diseased Bear family (100) for the Diseased Black Bear |
+
+The checked-in `Patch-H.mpq` is prebuilt; users only need the Install section.
 
 The six rods use custom aura spells; the module `AuraScript` completes the
 matching quest when the aura is removed. Existing core-race Taming Rods are
 untouched.
-
-## Build
-
-```powershell
-python client-patch/build_patch.py
-```
-
-The script reads the client's own `Data/enUS/patch-enUS.MPQ`, modifies copies of the
-five DBCs in `client-patch/build/` (gitignored), and packages
-`client-patch/Patch-H.mpq` with `mpqcli`. It does not write inside the client
-directory.
-
-The script needs `mpqcli`. It will use `.agents/tools/mpq/mpqcli.exe` from the
-server checkout when present, otherwise `mpqcli` from `PATH`; pass `--mpqcli` to
-override. Pass `--client` to use a client other than `C:\Games\WOTLK`.
-
-The resulting MPQ is unsigned. That is normal for a WoW 3.3.5a patch; `mpqcli
-verify` only checks for a digital signature, so the build script validates each
-file by reading it back instead.
 
 ## Install
 

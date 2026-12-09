@@ -356,15 +356,13 @@ The updated `Patch-H.mpq` is not loaded. Replace the client patch and clear
 ```text
 src/                 C++ scripts and module loader
 data/sql/            module install, verify, and uninstall SQL
-client-patch/        DBC patch, build script, and Patch-H.mpq
-docs/                data notes and reference material
+client-patch/        Prebuilt Patch-H.mpq and its contents reference
 ```
 
 ## Design notes
 
 - [data/sql/README.md](data/sql/README.md) — SQL details, snapshot/rollback, verification.
-- [client-patch/README.md](client-patch/README.md) — Patch-H contents and rebuild steps.
-- [docs/data-notes.md](docs/data-notes.md) — live-DB reference data.
+- [client-patch/README.md](client-patch/README.md) — Patch-H contents and installation.
 
 ## License
 

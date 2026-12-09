@@ -1,10 +1,14 @@
-# Local build and runtime artifacts
+﻿# Local build and runtime artifacts
 build/
 client-patch/build/
 var/
 env/
 *.log
 bugs.md
+
+# Maintainer-only local tooling and notes
+client-patch/build_patch.py
+docs/data-notes.md
 
 # Local configuration (keep the distributed template)
 conf/*.conf
