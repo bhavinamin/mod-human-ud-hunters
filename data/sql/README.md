@@ -52,8 +52,9 @@ Apply in filename order from `data/sql/world/base/`:
 ## Verify
 
 ```sql
-SELECT race, class FROM acore_world.playercreateinfo WHERE (race, class) IN ((1,3),(5,3));
--- expect 2 rows
+SELECT raceMask, classMask FROM acore_world.playercreateinfo
+WHERE (raceMask, classMask) IN ((1,4),(16,4));
+-- expect 2 rows: Human Hunter (1,4), Undead Hunter (16,4)
 
 SELECT raceMask, classMask, skill FROM acore_world.playercreateinfo_skills
 WHERE classMask = 4 AND skill IN (45, 46, 55, 173, 226);
@@ -69,6 +70,7 @@ SELECT entry, name FROM acore_world.creature_template WHERE entry BETWEEN 900000
 SELECT ID, LogTitle FROM acore_world.quest_template WHERE ID BETWEEN 900000 AND 900011;
 -- expect 12 quests
 
+-- mask values used by playercreateinfo tables: Human = 1, Undead = 16, Hunter = 4.
 SELECT ID, SkillID, RaceMask, ClassMask FROM acore_world.skillraceclassinfo_dbc
 WHERE ID BETWEEN 900000 AND 900003;
 -- expect Bows (45), Daggers (173), Guns (46), 2H Swords (55)

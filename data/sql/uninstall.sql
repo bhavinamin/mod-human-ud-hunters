@@ -28,13 +28,22 @@ DELETE FROM `skillraceclassinfo_dbc` WHERE `ID` BETWEEN 900000 AND 900003;
 DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 900100 AND 900105 OR `ID` BETWEEN 900200 AND 900205;
 DELETE FROM `creaturefamily_dbc` WHERE `ID` = 100;
 
-DELETE FROM `playercreateinfo_item` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
+DELETE FROM `playercreateinfo_item`
+WHERE (`raceMask`, `classMask`) IN ((1, 4), (16, 4))
+   OR ((`raceMask`, `classMask`) IN ((1, 3), (5, 3)) AND `Note` = 'mod-human-ud-hunters');
 DELETE FROM `playercreateinfo_skills`
 WHERE `classMask` = 4
   AND `skill` IN (45, 46, 55, 173, 226)
   AND `raceMask` IN (1, 16, 17);
-DELETE FROM `playercreateinfo_action` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
-DELETE FROM `playercreateinfo` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
+DELETE FROM `playercreateinfo_action`
+WHERE (`raceMask`, `classMask`) IN ((1, 4), (16, 4))
+   OR ((`raceMask`, `classMask`) IN ((1, 3), (5, 3))
+       AND `button` IN (0, 1, 2, 3)
+       AND `action` IN (6603, 2973, 75, 59752, 20577));
+DELETE FROM `playercreateinfo`
+WHERE (`raceMask`, `classMask`) IN ((1, 4), (16, 4))
+   OR ((`raceMask`, `classMask`) = (1, 3) AND `map` = 0 AND `zone` = 12)
+   OR ((`raceMask`, `classMask`) = (5, 3) AND `map` = 0 AND `zone` = 85);
 
 DELETE FROM `gossip_menu_option` WHERE `MenuID` = 2848 AND `OptionID` = 1;
 DELETE FROM `points_of_interest` WHERE `ID` = 9000;
