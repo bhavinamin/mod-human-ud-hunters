@@ -1,15 +1,15 @@
 -- mod-human-ud-hunters: Human and Undead Hunter character creation.
 -- Apply after mod-individual-progression, which rewrites playercreateinfo_action.
 
-DELETE FROM `playercreateinfo` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
+DELETE FROM `playercreateinfo` WHERE (`raceMask`, `classMask`) IN ((1, 3), (5, 3));
 INSERT INTO `playercreateinfo`
-    (`race`, `class`, `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation`)
+    (`raceMask`, `classMask`, `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation`)
 VALUES
     (1, 3, 0, 12, -8949.95, -132.493, 83.5312, 0.0),
     (5, 3, 0, 85, 1676.71, 1678.31, 121.67, 2.70526);
 
-DELETE FROM `playercreateinfo_action` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
-INSERT INTO `playercreateinfo_action` (`race`, `class`, `button`, `action`, `type`) VALUES
+DELETE FROM `playercreateinfo_action` WHERE (`raceMask`, `classMask`) IN ((1, 3), (5, 3));
+INSERT INTO `playercreateinfo_action` (`raceMask`, `classMask`, `button`, `action`, `type`) VALUES
     (1, 3, 0, 6603,  0), -- Attack
     (1, 3, 1, 2973,  0), -- Throw
     (1, 3, 2, 75,    0), -- Auto Shot
@@ -30,8 +30,8 @@ INSERT INTO `playercreateinfo_skills` (`raceMask`, `classMask`, `skill`, `rank`,
     (1,  4, 46,  0, 'Human Hunter - Guns'),
     (16, 4, 226, 0, 'Undead Hunter - Crossbows');
 
-DELETE FROM `playercreateinfo_item` WHERE (`race`, `class`) IN ((1, 3), (5, 3));
-INSERT INTO `playercreateinfo_item` (`race`, `class`, `itemid`, `amount`, `Note`) VALUES
+DELETE FROM `playercreateinfo_item` WHERE (`raceMask`, `classMask`) IN ((1, 3), (5, 3));
+INSERT INTO `playercreateinfo_item` (`raceMask`, `classMask`, `itemid`, `amount`, `Note`) VALUES
     (1, 3, 148,   1,   'mod-human-ud-hunters'),
     (1, 3, 147,   1,   'mod-human-ud-hunters'),
     (1, 3, 129,   1,   'mod-human-ud-hunters'),
