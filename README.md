@@ -1,6 +1,8 @@
 # mod-human-ud-hunters
 
-An AzerothCore WotLK 3.3.5a module that allows the creation of Human and Undead hunters. Module includes class trainers and taming quests for both races. 
+An AzerothCore WotLK 3.3.5a module that allows the creation of Human and Undead hunters. Module includes class trainers and taming quests for both races.
+
+Compatibility updates have been made for the mod-playerbots AzerothCore fork: <https://github.com/mod-playerbots/azerothcore-wotlk>.
 
 <img src="https://i.postimg.cc/90SZfGQd/Wo-WScrn-Shot-120926-115744.jpg" width="500"/>
 <img src="https://i.postimg.cc/6q1LGkY6/Wo-WScrn-Shot-120926-120017.jpg" width="500" />
@@ -35,7 +37,8 @@ An AzerothCore WotLK 3.3.5a module that allows the creation of Human and Undead 
 
 ## Requirements
 
-- An AzerothCore WotLK 3.3.5a server with a modules folder. 
+- An AzerothCore WotLK 3.3.5a server with a modules folder.
+- Compatible with the mod-playerbots AzerothCore fork: <https://github.com/mod-playerbots/azerothcore-wotlk>.
 
 
 The module does **not** come with a configuration file. 
@@ -188,7 +191,7 @@ Copy the client patch from the module:
 modules/mod-human-ud-hunters/client-patch/Patch-H.mpq
 ```
 
-into the client's `Data` folder:
+into the client's root `Data` folder:
 
 ```text
 C:\{WoTLK Installation Folder}\Data\Patch-H.mpq
@@ -201,22 +204,25 @@ cp modules/mod-human-ud-hunters/client-patch/Patch-H.mpq \
   "/path/to/World of Warcraft/Data/Patch-H.mpq"
 ```
 
-
 `Patch-H.mpq` contains the custom character-creation rows, items, skills,
-starting outfits, taming spells, and the Diseased Bear pet family. It is
-unsigned; that is normal for a custom 3.3.5a patch.
+starting outfits, taming spells, and the Diseased Bear pet family. It is a
+neutral-locale MPQ, so it does **not** need to be copied into locale-specific
+folders such as `Data\enUS\`. It is unsigned; that is normal for a custom 3.3.5a
+patch.
 
 ### If Human/Undead Hunter is still rejected
 
-Some repacks load locale patches (`Data\enUS\patch-enUS.MPQ`) after root patch
-letters. In that case, place a second copy at:
+Another custom patch may be loading after `Patch-H.mpq` and overriding its DBC
+rows. Rename the copy in the root `Data` folder to a later unused patch letter,
+for example:
 
 ```text
-C:\Games\WOTLK\Data\enUS\patch-enUS-H.mpq
+C:\Games\WOTLK\Data\patch-Z.mpq
 ```
 
-Then fully exit and relaunch the client, and clear `Cache/WDB` again. A logout is
-not enough; the client loads MPQs only at process startup.
+Do not place a second copy in `Data\enUS\` or another locale directory for this
+neutral patch. Fully exit and relaunch the client, and clear `Cache/WDB` again. A
+logout is not enough; the client loads MPQs only at process startup.
 
 ---
 ## Uninstall

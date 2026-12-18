@@ -4,6 +4,10 @@ This directory contains the server-side install for `mod-human-ud-hunters`.
 Everything targets `acore_world`; the module does not change `acore_characters` or
 `acore_auth`.
 
+The SQL uses AzerothCore's current `playercreateinfo` mask columns and includes
+server-side DBC override rows needed by the mod-playerbots AzerothCore fork:
+<https://github.com/mod-playerbots/azerothcore-wotlk>.
+
 ## Files
 
 Apply in filename order from `data/sql/world/base/`:
@@ -11,7 +15,7 @@ Apply in filename order from `data/sql/world/base/`:
 | File | Contents |
 | --- | --- |
 | `01_playercreateinfo.sql` | Human/Undead Hunter creation rows, action bars, skills, starting items |
-| `02_dbc_overrides.sql` | `item_dbc` and `skillraceclassinfo_dbc` rows |
+| `02_dbc_overrides.sql` | `item_dbc` rows and `skillraceclassinfo_dbc` rows for custom hunter weapon-skill eligibility |
 | `03_items.sql` | The six Taming Rods, Etched Letter, Etched Scroll, and page text |
 | `04_creatures.sql` | Trainers, Diseased Black Bear, spawns, equipment, trainer links |
 | `05_quests.sql` | Etched Letter/Scroll, The Hunter's Path, Taming, Training, quest text, quest links, rod spell scripts |
@@ -45,9 +49,11 @@ Apply in filename order from `data/sql/world/base/`:
 
    Windows admins can use HeidiSQL or the MySQL Command Line Client and run the
    same files in the same order.
-4. Copy `client-patch/Patch-H.mpq` into the client's `Data` folder.
-5. Restart the worldserver and delete the client's `Cache/WDB` folder so the new
-   items, quests, and page text are queried fresh.
+4. Copy `client-patch/Patch-H.mpq` into the client's root `Data` folder. The MPQ
+   is neutral-locale; do not copy it into locale-specific folders such as
+   `Data\enUS\`.
+5. Restart the worldserver, fully restart the client, and delete the client's
+   `Cache/WDB` folder so the new items, quests, and page text are queried fresh.
 
 ## Verify
 
@@ -72,8 +78,8 @@ SELECT ID, LogTitle FROM acore_world.quest_template WHERE ID BETWEEN 900000 AND 
 
 -- mask values used by playercreateinfo tables: Human = 1, Undead = 16, Hunter = 4.
 SELECT ID, SkillID, RaceMask, ClassMask FROM acore_world.skillraceclassinfo_dbc
-WHERE ID BETWEEN 900000 AND 900003;
--- expect Bows (45), Daggers (173), Guns (46), 2H Swords (55)
+WHERE ID BETWEEN 900000 AND 900004;
+-- expect Bows (45), Daggers (173), Guns (46), 2H Swords (55), Axes (44)
 
 SELECT ID, ClassID, DisplayInfoID FROM acore_world.item_dbc
 WHERE ID BETWEEN 900000 AND 900011;
@@ -102,6 +108,7 @@ in the bags.
 mysql -h 127.0.0.1 -u root -p acore_world < data/sql/uninstall.sql
 ```
 
-Then remove `Patch-H.mpq` from the client's `Data` folder, restart the worldserver,
-and clear `Cache/WDB`. Existing Human/Undead Hunter characters are not deleted or
-converted by the module; only new-character creation is removed.
+Then remove `Patch-H.mpq` from the client's root `Data` folder, restart the
+worldserver, fully restart the client, and clear `Cache/WDB`. Existing
+Human/Undead Hunter characters are not deleted or converted by the module; only
+new-character creation is removed.
